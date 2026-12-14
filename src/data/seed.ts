@@ -29,6 +29,7 @@ export const users: User[] = [alice, bob, clara];
 export const posts: Post[] = [
   {
     id: "p-1",
+    kind: "text",
     author: alice,
     content: "Premier post sur Chirpy !",
     createdAt: "2026-12-14T08:30:00Z",
@@ -37,6 +38,7 @@ export const posts: Post[] = [
   },
   {
     id: "p-2",
+    kind: "text",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
     createdAt: "2026-12-14T09:10:00Z",
@@ -45,14 +47,18 @@ export const posts: Post[] = [
   },
   {
     id: "p-3",
+    kind: "image",
     author: clara,
-    content: "Penser à la sémantique HTML avant d'ajouter des <div> partout.",
+    content: "Maquette du jour terminée : composants propres, CSS séparé et unions discriminées.",
+    imageUrl: "/post-react-ts.svg",
+    imageAlt: "Illustration Chirpy Module 1 React et TypeScript",
     createdAt: "2026-12-13T16:45:00Z",
     likes: 19,
     comments: 4,
   },
   {
     id: "p-4",
+    kind: "text",
     author: alice,
     content: "Un composant par fichier, une interface de props claire : la base.",
     createdAt: "2026-12-12T11:20:00Z",
@@ -61,6 +67,7 @@ export const posts: Post[] = [
   },
   {
     id: "p-5",
+    kind: "text",
     author: bob,
     content: "TypeScript en mode strict m'a encore sauvé d'un bug avant le runtime.",
     createdAt: "2026-12-11T07:50:00Z",

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Illustration React et TypeScript">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)" />
+  <circle cx="650" cy="110" r="140" fill="#38bdf8" fill-opacity="0.16" />
+  <circle cx="160" cy="340" r="120" fill="#818cf8" fill-opacity="0.2" />
+  <rect x="72" y="72" width="656" height="276" rx="20" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
+  <text x="116" y="168" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">CHIRPY · MODULE 1</text>
+  <text x="116" y="226" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700">React + TypeScript</text>
+  <text x="116" y="276" fill="#bfdbfe" font-family="system-ui, -apple-system, sans-serif" font-size="22">JSX, composants, props &amp; unions discriminées</text>
+</svg>
