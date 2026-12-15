@@ -10,7 +10,7 @@
 }
 
 .post-card:hover {
-  border-color: #cbd5e1;
+  border-color: var(--color-border-strong);
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
@@ -75,8 +75,8 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding-top: 0.25rem;
-  border-top: 1px solid #f1f5f9;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
 }
 
 .post-actions__btn {
@@ -95,7 +95,24 @@
 }
 
 .post-actions__btn:hover {
-  background: #eff6ff;
-  border-color: #bfdbfe;
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
   color: var(--color-primary);
+}
+
+.post-actions__btn--like[aria-pressed="true"] {
+  background: var(--color-like-soft);
+  border-color: var(--color-like);
+  color: var(--color-like);
+  font-weight: 600;
+}
+
+.post-actions__btn--delete {
+  margin-left: auto;
+}
+
+.post-actions__btn--delete:hover {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
 }

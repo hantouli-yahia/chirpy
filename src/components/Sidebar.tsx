@@ -4,9 +4,11 @@ import "./Sidebar.css";
 
 interface SidebarProps {
   users: User[];
+  followedIds: string[];
+  onToggleFollow: (userId: string) => void;
 }
 
-export function Sidebar({ users }: SidebarProps) {
+export function Sidebar({ users, followedIds, onToggleFollow }: SidebarProps) {
   return (
     <section className="sidebar-card" aria-labelledby="who-to-follow-title">
       <h2 id="who-to-follow-title" className="sidebar-card__title">
@@ -14,7 +16,12 @@ export function Sidebar({ users }: SidebarProps) {
       </h2>
       <ul className="suggestion-list">
         {users.map((user) => (
-          <UserSuggestion key={user.id} user={user} />
+          <UserSuggestion
+            key={user.id}
+            user={user}
+            isFollowing={followedIds.includes(user.id)}
+            onToggleFollow={() => onToggleFollow(user.id)}
+          />
         ))}
       </ul>
     </section>

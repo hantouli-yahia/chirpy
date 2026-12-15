@@ -3,9 +3,15 @@ import { Avatar } from "./Avatar";
 
 interface UserSuggestionProps {
   user: User;
+  isFollowing: boolean;
+  onToggleFollow: () => void;
 }
 
-export function UserSuggestion({ user }: UserSuggestionProps) {
+export function UserSuggestion({
+  user,
+  isFollowing,
+  onToggleFollow,
+}: UserSuggestionProps) {
   return (
     <li className="suggestion-item">
       <Avatar user={user} size={40} />
@@ -13,8 +19,13 @@ export function UserSuggestion({ user }: UserSuggestionProps) {
         <strong className="suggestion-item__name">{user.displayName}</strong>
         <span className="suggestion-item__handle">@{user.username}</span>
       </div>
-      <button type="button" className="suggestion-item__btn">
-        Suivre
+      <button
+        type="button"
+        className="btn btn--outline"
+        aria-pressed={isFollowing}
+        onClick={onToggleFollow}
+      >
+        {isFollowing ? "Suivi" : "Suivre"}
       </button>
     </li>
   );

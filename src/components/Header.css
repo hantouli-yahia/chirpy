@@ -3,9 +3,16 @@
   margin: 0 auto;
   padding: 0.9rem 1rem;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
   flex-wrap: wrap;
 }
 
@@ -21,4 +28,15 @@
   margin: 0;
   font-size: 0.9rem;
   color: var(--color-text-muted);
+}
+
+.site-header__following {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
 }
