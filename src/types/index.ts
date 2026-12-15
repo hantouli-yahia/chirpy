@@ -13,6 +13,7 @@ interface BasePost {
   createdAt: string; // date ISO 8601, ex. "2026-12-14T08:30:00Z"
   likes: number;
   comments: number;
+  likedByMe: boolean;
 }
 
 export interface TextPost extends BasePost {
@@ -26,3 +27,5 @@ export interface ImagePost extends BasePost {
 }
 
 export type Post = TextPost | ImagePost;
+
+export type SortMode = "recent" | "popular";

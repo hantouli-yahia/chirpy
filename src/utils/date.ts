@@ -13,6 +13,10 @@ const DIVISIONS: { amount: number; unit: Intl.RelativeTimeFormatUnit }[] = [
 export function formatRelativeTime(iso: string, now: Date = new Date()): string {
   let duration = (new Date(iso).getTime() - now.getTime()) / 1000;
 
+  if (Math.abs(duration) < 5) {
+    return "à l'instant";
+  }
+
   for (const division of DIVISIONS) {
     if (Math.abs(duration) < division.amount) {
       return rtf.format(Math.round(duration), division.unit);
