@@ -5,10 +5,16 @@ import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string) => void;
+  onCreate: (content: string, onSuccess: () => void) => void;
+  isPending?: boolean;
+  serverError?: string | null;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({
+  onCreate,
+  isPending = false,
+  serverError = null,
+}: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -20,15 +26,20 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         ? "post-form__counter is-warning"
         : "post-form__counter";
 
+  const displayedError = error ?? serverError;
+
   function submitPost() {
+    if (isPending) return;
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0]?.message ?? "Contenu invalide");
       return;
     }
-    onCreate(res.data.content);
-    setContent("");
     setError(null);
+    onCreate(res.data.content, () => {
+      setContent("");
+      setError(null);
+    });
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -49,7 +60,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         label="Votre message"
         htmlFor="new-post-content"
         hint="280 caractères maximum · Ctrl + Entrée pour publier"
-        error={error}
+        error={displayedError}
       >
         <textarea
           id="new-post-content"
@@ -57,7 +68,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
           rows={3}
           placeholder="Quoi de neuf ?"
           value={content}
-          aria-invalid={error !== null}
+          aria-invalid={displayedError !== null}
           onChange={(e) => {
             setContent(e.target.value);
             if (error !== null) {
@@ -74,9 +85,9 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         <button
           type="submit"
           className="btn btn--primary"
-          disabled={content.trim().length === 0}
+          disabled={isPending || content.trim().length === 0}
         >
-          Poster
+          {isPending ? "Publication…" : "Poster"}
         </button>
       </div>
     </form>

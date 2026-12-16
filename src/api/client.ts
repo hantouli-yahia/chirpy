@@ -1,5 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL;
-const DEV_TOKEN = import.meta.env.VITE_DEV_TOKEN; // temporaire : remplacé au jour 4
+const DEV_TOKEN = import.meta.env.VITE_DEV_TOKEN;
 
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
   const res = await fetch(`${API_URL}${path}`, {

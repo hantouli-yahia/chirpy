@@ -30,7 +30,7 @@ export function FeedToolbar({
         />
       </div>
 
-      <div className="segmented" role="group" aria-label="Trier les posts">
+      <div className="segmented" role="group" aria-label="Trier et filtrer les posts">
         <button
           type="button"
           className="segmented__btn"
@@ -46,6 +46,14 @@ export function FeedToolbar({
           onClick={() => onSortChange("popular")}
         >
           Populaires
+        </button>
+        <button
+          type="button"
+          className="segmented__btn"
+          aria-pressed={sortMode === "favorites"}
+          onClick={() => onSortChange("favorites")}
+        >
+          Favoris
         </button>
       </div>
     </div>
