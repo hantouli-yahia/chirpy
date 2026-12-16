@@ -3,46 +3,16 @@ import { Feed } from "./components/Feed";
 import { FeedToolbar } from "./components/FeedToolbar";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
-import { NewPostForm } from "./components/NewPostForm";
 import { Sidebar } from "./components/Sidebar";
-import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post, SortMode } from "./types";
+import { currentUser, users } from "./data/seed";
+import { usePosts } from "./hooks/usePosts";
+import type { SortMode } from "./types";
 
 function App() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const { posts, loading, error } = usePosts();
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
   const [followedIds, setFollowedIds] = useState<string[]>([]);
-
-  function toggleLike(postId: string) {
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === postId
-          ? {
-              ...p,
-              likedByMe: !p.likedByMe,
-              likes: p.likedByMe ? p.likes - 1 : p.likes + 1,
-            }
-          : p,
-      ),
-    );
-  }
-
-  function handleCreate(content: string) {
-    const newPost: Post = {
-      id: crypto.randomUUID(),
-      author: currentUser,
-      content,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      likedByMe: false,
-    };
-    setPosts((prev) => [newPost, ...prev]);
-  }
-
-  function handleDelete(postId: string) {
-    setPosts((prev) => prev.filter((p) => p.id !== postId));
-  }
 
   function toggleFollow(userId: string) {
     setFollowedIds((prev) =>
@@ -74,20 +44,25 @@ function App() {
         />
       }
     >
-      <NewPostForm onCreate={handleCreate} />
       <FeedToolbar
         query={query}
         onQueryChange={setQuery}
         sortMode={sortMode}
         onSortChange={setSortMode}
       />
-      <Feed
-        posts={visiblePosts}
-        currentUserId={currentUser.id}
-        query={query}
-        onToggleLike={toggleLike}
-        onDelete={handleDelete}
-      />
+      {loading ? (
+        <p>Chargement…</p>
+      ) : error ? (
+        <p role="alert">Erreur : {error.message}</p>
+      ) : (
+        <Feed
+          posts={visiblePosts}
+          currentUserId={currentUser.id}
+          query={query}
+          onToggleLike={() => {}}
+          onDelete={() => {}}
+        />
+      )}
     </Layout>
   );
 }
