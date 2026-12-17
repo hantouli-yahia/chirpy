@@ -5,9 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:backend": "node backend/dist/server.js",
     "build": "tsc -b && vite build",
-    "build:backend": "tsc -p backend/tsconfig.json --noCheck",
     "lint": "oxlint",
     "preview": "vite preview"
   },
