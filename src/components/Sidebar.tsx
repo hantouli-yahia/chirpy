@@ -9,11 +9,18 @@ interface SidebarProps {
 }
 
 export function Sidebar({ users, followedIds, onToggleFollow }: SidebarProps) {
+  const followedCount = followedIds.length;
+
   return (
     <section className="sidebar-card" aria-labelledby="who-to-follow-title">
-      <h2 id="who-to-follow-title" className="sidebar-card__title">
-        Qui suivre
-      </h2>
+      <div className="sidebar-card__header">
+        <h2 id="who-to-follow-title" className="sidebar-card__title">
+          Qui suivre
+        </h2>
+        <p className="sidebar-card__count">
+          Vous suivez {followedCount} {followedCount <= 1 ? "compte" : "comptes"}
+        </p>
+      </div>
       <ul className="suggestion-list">
         {users.map((user) => (
           <UserSuggestion

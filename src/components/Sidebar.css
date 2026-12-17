@@ -5,11 +5,21 @@
   padding: 1.125rem;
 }
 
+.sidebar-card__header {
+  margin-bottom: 0.875rem;
+}
+
 .sidebar-card__title {
-  margin: 0 0 0.875rem;
+  margin: 0;
   font-size: 1rem;
   font-weight: 700;
   color: var(--color-text);
+}
+
+.sidebar-card__count {
+  margin: 0.2rem 0 0;
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
 }
 
 .suggestion-list {
@@ -36,10 +46,17 @@
 
 .suggestion-item__name {
   font-size: 0.925rem;
+  font-weight: 700;
   color: var(--color-text);
+  text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.suggestion-item__name:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 .suggestion-item__handle {

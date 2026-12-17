@@ -23,6 +23,11 @@
   align-items: start;
 }
 
+.layout__body--single {
+  max-width: 720px;
+  grid-template-columns: 1fr;
+}
+
 .layout__main {
   min-width: 0;
 }

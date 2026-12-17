@@ -122,3 +122,9 @@ textarea {
 .btn--outline[aria-pressed="true"]:hover:not(:disabled) {
   background: var(--color-primary-dark);
 }
+
+.feed-status {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 2rem 1rem;
+}

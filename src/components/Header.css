@@ -1,42 +1,58 @@
-.site-header__inner {
+.header {
   max-width: 1020px;
   margin: 0 auto;
-  padding: 0.9rem 1rem;
+  padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.site-header__brand {
-  display: flex;
-  align-items: baseline;
-  gap: 0.85rem;
-  flex-wrap: wrap;
+.header__logo {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
-.site-header__title {
+.header__title {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--color-primary);
 }
 
-.site-header__tagline {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
+.header__nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
 }
 
-.site-header__following {
-  margin: 0;
-  font-size: 0.875rem;
+.header__user,
+.header__link {
+  color: var(--color-text);
   font-weight: 600;
-  color: var(--color-text-muted);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
+  font-size: 0.925rem;
+  text-decoration: none;
+}
+
+.header__user:hover,
+.header__link:hover,
+.header__nav a.active {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.btn--sm {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.825rem;
 }

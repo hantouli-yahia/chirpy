@@ -36,7 +36,14 @@
 
 .post-header__name {
   font-size: 0.975rem;
+  font-weight: 700;
   color: var(--color-text);
+  text-decoration: none;
+}
+
+.post-header__name:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 .post-header__handle {
