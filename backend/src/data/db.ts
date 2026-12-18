@@ -36,6 +36,12 @@ db.exec(`
     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     PRIMARY KEY (post_id, user_id)
   );
+
+  CREATE TABLE IF NOT EXISTS user_follows (
+    follower_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    followed_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    PRIMARY KEY (follower_id, followed_id)
+  );
 `);
 
 interface UserRow {
@@ -204,5 +210,29 @@ export function togglePostFavorite(postId: string, userId: string): void {
     db.prepare("DELETE FROM post_favorites WHERE post_id = ? AND user_id = ?").run(postId, userId);
   } else {
     db.prepare("INSERT INTO post_favorites (post_id, user_id) VALUES (?, ?)").run(postId, userId);
+  }
+}
+
+export function listFollowedIds(followerId: string): string[] {
+  const rows = db
+    .prepare("SELECT followed_id FROM user_follows WHERE follower_id = ?")
+    .all(followerId) as unknown as Array<{ followed_id: string }>;
+  return rows.map((row) => row.followed_id);
+}
+
+export function toggleUserFollow(followerId: string, followedId: string): void {
+  const exists = db
+    .prepare("SELECT 1 FROM user_follows WHERE follower_id = ? AND followed_id = ?")
+    .get(followerId, followedId);
+  if (exists) {
+    db.prepare("DELETE FROM user_follows WHERE follower_id = ? AND followed_id = ?").run(
+      followerId,
+      followedId,
+    );
+  } else {
+    db.prepare("INSERT INTO user_follows (follower_id, followed_id) VALUES (?, ?)").run(
+      followerId,
+      followedId,
+    );
   }
 }

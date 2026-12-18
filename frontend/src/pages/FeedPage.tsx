@@ -8,8 +8,10 @@ import { Sidebar } from "../components/Sidebar";
 import { useAuth } from "../context/AuthContext";
 import { useCreatePost } from "../hooks/useCreatePost";
 import { useDeletePost } from "../hooks/useDeletePost";
+import { useFollows } from "../hooks/useFollows";
 import { usePosts } from "../hooks/usePosts";
 import { useToggleFavorite } from "../hooks/useToggleFavorite";
+import { useToggleFollow } from "../hooks/useToggleFollow";
 import { useToggleLike } from "../hooks/useToggleLike";
 import { useUpdatePost } from "../hooks/useUpdatePost";
 import type { SortMode, User } from "../types";
@@ -17,22 +19,19 @@ import type { SortMode, User } from "../types";
 export function FeedPage() {
   const { user: me } = useAuth();
   const { data: posts = [], isPending, error } = usePosts();
+  const { data: followedIds = [] } = useFollows();
   const createPost = useCreatePost();
   const toggleLike = useToggleLike();
   const deletePost = useDeletePost();
   const updatePost = useUpdatePost();
   const toggleFavorite = useToggleFavorite();
+  const toggleFollowMutation = useToggleFollow();
 
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
-  const [followedIds, setFollowedIds] = useState<string[]>([]);
 
   function toggleFollow(userId: string) {
-    setFollowedIds((prev) =>
-      prev.includes(userId)
-        ? prev.filter((id) => id !== userId)
-        : [...prev, userId],
-    );
+    toggleFollowMutation.mutate(userId);
   }
 
   function handleCreate(content: string, onSuccess: () => void) {
@@ -80,6 +79,7 @@ export function FeedPage() {
     updatePost.error?.message ??
     toggleLike.error?.message ??
     toggleFavorite.error?.message ??
+    toggleFollowMutation.error?.message ??
     null;
 
   return (
